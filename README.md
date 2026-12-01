@@ -1,0 +1,12 @@
+# NBA Betting RAG
+
+NBA projections and betting analysis with retrieval-augmented, cited answers. Analysis only.
+
+## Setup
+Needs Python 3.12 and Docker. Copy `.env.example` to `.env` and replace both `change-me` values.
+
+    python -m venv .venv
+    .venv/Scripts/python -m pip install -e ".[dev]"
+    docker compose up -d --wait
+    .venv/Scripts/python -m nbarag.ingest.nba_stats      # all seasons; pass 2026-27 to refresh
+    .venv/Scripts/python -m pytest                       # `-m "not db"` skips database checks

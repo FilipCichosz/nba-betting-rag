@@ -1,0 +1,16 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: nbarag-db
+    environment:
+      POSTGRES_USER: nba
+      POSTGRES_DB: nba
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    ports: ["127.0.0.1:5434:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U nba -d nba"]
+      interval: 3s
+      retries: 20
+volumes:
+  pgdata:
