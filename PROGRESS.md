@@ -6,9 +6,9 @@ Portfolio project: NBA stats + betting analysis + RAG (embeddings, vector DB, re
 
 ## Now
 Remote: github.com/FilipCichosz/nba-betting-rag (private, main).
-Phases 1-2 done, committed and pushed.
-NEXT phase 3: projections. Start with leak-free feature table (rolling player/team form as of tip-off), baselines, then minutes x rate model.
-Test seasons for props: train to 2024-25; evaluate 2026-27 + 2025-10/11 + playoffs 2026 (props gap below).
+Phases 1-3 done, committed and pushed. Results and caveats: `docs/results.md` (full tables: `docs/eval_*.md`).
+NEXT phase 4: RAG corpus. Sources: ESPN recaps in raw `summary.article`, sit-out reasons, injuries/news feeds, own method docs. Chunk, embed with BGE-M3 (GPU), pgvector + Postgres full-text hybrid. Every chunk needs published_at for the as_of filter.
+Holdout already scored (and rescored after a bug fix): do not tune on 2025-26+ any more.
 
 ## Decisions
 - Data: nba_api + ESPN ($0). Stack B: Postgres/pgvector, FastAPI, Streamlit, local BGE-M3 + BGE reranker
@@ -19,6 +19,7 @@ Test seasons for props: train to 2024-25; evaluate 2026-27 + 2025-10/11 + playof
 - `sql/*.sql` schema, re-run in order, must be idempotent | `src/nbarag/db.py` connect/migrate/upsert
 - `src/nbarag/ingest/nba_stats.py` stats; `espn_fetch.py` -> `data/raw/espn/`, `espn_load.py` parses; raw parquet cache `data/raw/nba/` | `tests/test_data.py` DB checks
 - Tables: teams, players, games (tipoff_utc = as_of cutoff), team_game, player_game (147,730), espn_events, espn_athletes, game_odds (31,707), player_props (1.29M), player_absences (20,709)
+- `src/nbarag/model/`: `features.py` (leak-free) `train.py` (walk-forward, ~15 min, -> data/projections.parquet) `dist.py` (neg. binomial) `evaluate.py dev|holdout` `predict.py [days]` -> projections table
 - Run: `docker compose up -d --wait`; `.venv/Scripts/python -m nbarag.ingest.nba_stats 2026-27`; then `espn_fetch 2026-27`, `espn_load 2026-27`; `.venv/Scripts/python -m pytest`
 
 ## Design rules
@@ -30,7 +31,7 @@ Test seasons for props: train to 2024-25; evaluate 2026-27 + 2025-10/11 + playof
 - [x] 0 choose stack/data
 - [x] 1 repo scaffold, DB, stats ingest
 - [x] 2 ESPN odds/props ingest + ID mapping
-- [ ] 3 projections: minutes x rate -> distribution -> de-vig -> edge; Brier/log loss/calibration/CLV
+- [x] 3 projections: minutes x rate -> distribution -> de-vig -> edge; Brier/log loss/calibration/CLV
 - [ ] 4 RAG corpus, chunking, embeddings, BM25 + dense hybrid
 - [ ] 5 rerank + evals: ~150 labelled Qs, Recall@k/MRR/nDCG, ablations, faithfulness
 - [ ] 6 LLM tool-use layer + API + UI
@@ -40,10 +41,10 @@ Test seasons for props: train to 2024-25; evaluate 2026-27 + 2025-10/11 + playof
 - nba_api 1.12.0: PlayerGameLogs/TeamGameLogs return a whole season per call
 - ESPN site API OK (no key): scoreboard, injuries, news (only 6 articles, no archive seen)
 - ESPN odds: `sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{id}/competitions/{id}/odds`; props via `propBets.$ref` (paginated)
-- cdn.nba.com 403 to plain curl
 
 ## Gotchas
-- IST (Cup) feed repeats regular games; keep only 006 ids
+- Raw model is overconfident: always use calibrated prob anchored on the book. Edge seen at open, not at close; never claim profit
+- Projections assume the player plays (team minutes sum >240); injuries not modelled
 - player_game has only players who played (no DNP/inactive rows)
 - tipoff_utc is the scheduled time; overseas games can be ~10:30 ET
 - ESPN odds are mixed books by year; some "Live Odds" providers -> exclude
