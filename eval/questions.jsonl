@@ -1,0 +1,156 @@
+{"type": "preview", "question": "Preview of tonight's Pacers and Clippers matchup", "as_of": "2026-03-04T21:36:33.334401+00:00", "relevant": ["espn:48087043"], "id": 0, "split": "dev"}
+{"type": "injury", "question": "What's the latest on Giannis Antetokounmpo's injury?", "as_of": "2025-11-19T23:34:59.856455+00:00", "relevant": ["espn:47004893", "espn:47014058", "espn:47015001"], "id": 1, "split": "test"}
+{"type": "preview", "question": "Key storylines for the Hawks hosting the Timberwolves tonight", "as_of": "2024-12-23T19:39:19.267440+00:00", "relevant": ["espn:43104861"], "id": 2, "split": "dev"}
+{"type": "recap", "question": "What happened in the Timberwolves game against the Nuggets?", "as_of": "2026-05-01T10:23:47.624656+00:00", "relevant": ["espn:48644107"], "id": 3, "split": "test"}
+{"type": "recap", "question": "Wizards vs Pacers result and key performances", "as_of": "2024-11-25T05:40:26.559030+00:00", "relevant": ["espn:42591392"], "id": 4, "split": "dev"}
+{"type": "recap", "question": "Who led the Jazz in scoring in their game with the Pistons?", "as_of": "2024-12-20T19:43:48.258136+00:00", "relevant": ["espn:43068485"], "id": 5, "split": "test"}
+{"type": "method", "question": "Which probability distribution is used for player stat outcomes?", "as_of": "2026-12-02T15:55:45.296432+00:00", "relevant": ["method:results.md"], "id": 6, "split": "dev"}
+{"type": "injury", "question": "Stephen Curry injury update", "as_of": "2024-11-04T11:05:21.179826+00:00", "relevant": ["espn:42135978", "espn:42178344"], "id": 7, "split": "test"}
+{"type": "preview", "question": "Key storylines for the Nuggets hosting the Pistons tonight", "as_of": "2026-01-27T22:15:50.515120+00:00", "relevant": ["espn:47731653"], "id": 8, "split": "dev"}
+{"type": "preview", "question": "Key storylines for the Suns hosting the Magic tonight", "as_of": "2026-02-21T20:16:17.834401+00:00", "relevant": ["espn:47983962"], "id": 9, "split": "test"}
+{"type": "preview", "question": "Key storylines for the Grizzlies hosting the Celtics tonight", "as_of": "2026-03-20T22:36:37.682981+00:00", "relevant": ["espn:48246564"], "id": 10, "split": "dev"}
+{"type": "preview", "question": "Raptors at Magic tonight: what should I know before the game?", "as_of": "2026-01-30T18:35:21.334446+00:00", "relevant": ["espn:47763146"], "id": 11, "split": "test"}
+{"type": "preview", "question": "Preview of tonight's Jazz and Grizzlies matchup", "as_of": "2025-01-25T20:46:54.041953+00:00", "relevant": ["espn:43554098"], "id": 12, "split": "dev"}
+{"type": "injury", "question": "Is Jayson Tatum playing tonight?", "as_of": "2026-05-04T02:03:59.835050+00:00", "relevant": ["espn:48658305", "espn:48660086", "espn:48667409"], "id": 13, "split": "test"}
+{"type": "preview", "question": "Who is out for Knicks vs Suns tonight?", "as_of": "2024-11-20T23:07:20.211692+00:00", "relevant": ["espn:42479106"], "id": 14, "split": "dev"}
+{"type": "recap", "question": "Kings vs Spurs result and key performances", "as_of": "2025-11-17T04:59:36.848622+00:00", "relevant": ["espn:46992546"], "id": 15, "split": "test"}
+{"type": "preview", "question": "Heat at Raptors tonight: what should I know before the game?", "as_of": "2024-12-01T22:17:27.357665+00:00", "relevant": ["espn:42690654"], "id": 16, "split": "dev"}
+{"type": "preview", "question": "Jazz at Heat tonight: what should I know before the game?", "as_of": "2025-01-04T22:06:35.945716+00:00", "relevant": ["espn:43268290"], "id": 17, "split": "test"}
+{"type": "injury", "question": "Is Jalen Williams playing tonight?", "as_of": "2026-05-23T10:02:49.375443+00:00", "relevant": ["espn:48831192", "espn:48838099"], "id": 18, "split": "dev"}
+{"type": "injury", "question": "Will Charles Bassey miss the next game?", "as_of": "2026-10-29T12:25:11.972239+00:00", "relevant": ["espn:50315423"], "id": 19, "split": "test"}
+{"type": "injury", "question": "Peyton Watson injury update", "as_of": "2025-02-04T06:26:18.384479+00:00", "relevant": ["espn:43679699"], "id": 20, "split": "dev"}
+{"type": "recap", "question": "What happened in the Raptors game against the Mavericks?", "as_of": "2026-03-09T20:11:54.631078+00:00", "relevant": ["espn:48148648"], "id": 21, "split": "test"}
+{"type": "method", "question": "How were the simulated bets evaluated and what were the returns?", "as_of": "2026-12-02T15:55:45.296432+00:00", "relevant": ["method:results.md"], "id": 22, "split": "dev"}
+{"type": "method", "question": "How is data leakage prevented in the projection model?", "as_of": "2026-12-02T15:55:45.296432+00:00", "relevant": ["method:results.md"], "id": 23, "split": "test"}
+{"type": "recap", "question": "Thunder vs Celtics result and key performances", "as_of": "2026-03-26T14:37:16.318620+00:00", "relevant": ["espn:48308541"], "id": 24, "split": "dev"}
+{"type": "injury", "question": "Is Julian Strawther playing tonight?", "as_of": "2026-10-18T04:14:15.786299+00:00", "relevant": ["espn:50199062"], "id": 25, "split": "test"}
+{"type": "preview", "question": "Who is out for Wizards vs Hornets tonight?", "as_of": "2026-01-24T16:35:25.568750+00:00", "relevant": ["espn:47701588"], "id": 26, "split": "dev"}
+{"type": "injury", "question": "What's the latest on Joel Embiid's injury?", "as_of": "2026-05-06T23:34:25.554816+00:00", "relevant": ["espn:48694635"], "id": 27, "split": "test"}
+{"type": "recap", "question": "What happened in the Pistons game against the Nets?", "as_of": "2025-03-02T08:45:32.588827+00:00", "relevant": ["espn:44073943"], "id": 28, "split": "dev"}
+{"type": "injury", "question": "Will Lonzo Ball miss the next game?", "as_of": "2024-11-27T01:04:37.995562+00:00", "relevant": ["espn:42627095"], "id": 29, "split": "test"}
+{"type": "injury", "question": "Will Kawhi Leonard miss the next game?", "as_of": "2026-11-11T06:29:56.275455+00:00", "relevant": ["espn:50444283"], "id": 30, "split": "dev"}
+{"type": "injury", "question": "Is Kawhi Leonard playing tonight?", "as_of": "2026-11-04T15:58:42.867133+00:00", "relevant": ["espn:50373620"], "id": 31, "split": "test"}
+{"type": "injury", "question": "Is Shai Gilgeous-Alexander playing tonight?", "as_of": "2026-03-04T05:17:39.053559+00:00", "relevant": ["espn:48093752"], "id": 32, "split": "dev"}
+{"type": "injury", "question": "Is Collin Sexton playing tonight?", "as_of": "2025-02-04T12:43:44.702494+00:00", "relevant": ["espn:43684497"], "id": 33, "split": "test"}
+{"type": "preview", "question": "Who is out for Cavaliers vs Magic tonight?", "as_of": "2026-01-24T19:09:10.579329+00:00", "relevant": ["espn:47711784"], "id": 34, "split": "dev"}
+{"type": "recap", "question": "What happened in the Bucks game against the Pelicans?", "as_of": "2025-04-11T17:26:38.848221+00:00", "relevant": ["espn:44623845"], "id": 35, "split": "test"}
+{"type": "injury", "question": "What's the latest on Darius Garland's injury?", "as_of": "2025-04-29T05:42:49.140831+00:00", "relevant": ["espn:44907625"], "id": 36, "split": "dev"}
+{"type": "injury", "question": "Norman Powell injury update", "as_of": "2026-02-28T07:09:37.804449+00:00", "relevant": ["espn:48056577"], "id": 37, "split": "test"}
+{"type": "recap", "question": "What happened in the Hornets game against the Knicks?", "as_of": "2026-03-27T17:32:51.730665+00:00", "relevant": ["espn:48317284"], "id": 38, "split": "dev"}
+{"type": "recap", "question": "Bulls vs Lakers result and key performances", "as_of": "2026-03-14T03:39:26.196271+00:00", "relevant": ["espn:48194869"], "id": 39, "split": "test"}
+{"type": "preview", "question": "Who is out for Heat vs Knicks tonight?", "as_of": "2026-11-27T18:46:30.029115+00:00", "relevant": ["espn:50602491"], "id": 40, "split": "dev"}
+{"type": "preview", "question": "Trail Blazers at Thunder tonight: what should I know before the game?", "as_of": "2025-11-23T20:11:34.157525+00:00", "relevant": ["espn:47056445"], "id": 41, "split": "test"}
+{"type": "preview", "question": "Key storylines for the Magic hosting the Rockets tonight", "as_of": "2026-02-26T19:07:59.113895+00:00", "relevant": ["espn:48040424"], "id": 42, "split": "dev"}
+{"type": "recap", "question": "What happened in the Knicks game against the Wizards?", "as_of": "2024-11-19T08:10:49.482949+00:00", "relevant": ["espn:42475845"], "id": 43, "split": "test"}
+{"type": "injury", "question": "What's the latest on Zach Edey's injury?", "as_of": "2025-06-11T11:50:55.586465+00:00", "relevant": ["espn:45470550", "espn:45488490"], "id": 44, "split": "dev"}
+{"type": "injury", "question": "Kentavious Caldwell-Pope injury update", "as_of": "2026-02-20T02:09:14.826172+00:00", "relevant": ["espn:47980999"], "id": 45, "split": "test"}
+{"type": "injury", "question": "Is Bilal Coulibaly playing tonight?", "as_of": "2025-03-13T18:48:47.825546+00:00", "relevant": ["espn:44196411", "espn:44236791"], "id": 46, "split": "dev"}
+{"type": "recap", "question": "Celtics vs Raptors result and key performances", "as_of": "2025-12-21T23:06:59.281894+00:00", "relevant": ["espn:47374569"], "id": 47, "split": "test"}
+{"type": "injury", "question": "Will Caleb Wilson miss the next game?", "as_of": "2026-11-21T10:06:00.484723+00:00", "relevant": ["espn:50545258"], "id": 48, "split": "dev"}
+{"type": "recap", "question": "How did the Nuggets do against the Magic last night?", "as_of": "2025-12-29T23:47:01.825218+00:00", "relevant": ["espn:47443039"], "id": 49, "split": "test"}
+{"type": "recap", "question": "Rockets vs Warriors result and key performances", "as_of": "2025-05-03T11:16:47.960206+00:00", "relevant": ["espn:44976068"], "id": 50, "split": "dev"}
+{"type": "recap", "question": "What happened in the Mavericks game against the Spurs?", "as_of": "2024-11-17T22:13:21.908403+00:00", "relevant": ["espn:42436129"], "id": 51, "split": "test"}
+{"type": "preview", "question": "Who is out for Warriors vs Kings tonight?", "as_of": "2025-11-05T21:33:51.373137+00:00", "relevant": ["espn:46855088"], "id": 52, "split": "dev"}
+{"type": "recap", "question": "How did the Mavericks do against the Hornets last night?", "as_of": "2025-01-21T01:29:48.001177+00:00", "relevant": ["espn:43494437"], "id": 53, "split": "test"}
+{"type": "injury", "question": "Will Deni Avdija miss the next game?", "as_of": "2026-02-23T15:30:38.513262+00:00", "relevant": ["espn:48011139"], "id": 54, "split": "dev"}
+{"type": "preview", "question": "Knicks at 76ers tonight: what should I know before the game?", "as_of": "2025-01-15T23:37:40.940243+00:00", "relevant": ["espn:43420835"], "id": 55, "split": "test"}
+{"type": "injury", "question": "What's the latest on Matisse Thybulle's injury?", "as_of": "2025-11-02T01:22:05.610851+00:00", "relevant": ["espn:46796669"], "id": 56, "split": "dev"}
+{"type": "recap", "question": "Who led the Knicks in scoring in their game with the Nuggets?", "as_of": "2024-11-26T16:37:10.716486+00:00", "relevant": ["espn:42615283"], "id": 57, "split": "test"}
+{"type": "preview", "question": "Who is out for Spurs vs Nets tonight?", "as_of": "2024-12-27T21:17:42.496492+00:00", "relevant": ["espn:43177677"], "id": 58, "split": "dev"}
+{"type": "recap", "question": "What happened in the Warriors game against the Grizzlies?", "as_of": "2025-01-05T12:44:30.702649+00:00", "relevant": ["espn:43290987"], "id": 59, "split": "test"}
+{"type": "recap", "question": "Who led the Grizzlies in scoring in their game with the Mavericks?", "as_of": "2026-02-28T14:26:21.143702+00:00", "relevant": ["espn:48059138"], "id": 60, "split": "dev"}
+{"type": "injury", "question": "What's the latest on Ja Morant's injury?", "as_of": "2025-01-18T10:14:36.945812+00:00", "relevant": ["espn:43458557"], "id": 61, "split": "test"}
+{"type": "injury", "question": "What's the latest on Jalen Williams's injury?", "as_of": "2026-01-19T05:47:29.456791+00:00", "relevant": ["espn:47653756"], "id": 62, "split": "dev"}
+{"type": "preview", "question": "Bulls at Raptors tonight: what should I know before the game?", "as_of": "2026-10-21T18:41:31.310356+00:00", "relevant": ["espn:50225220"], "id": 63, "split": "test"}
+{"type": "preview", "question": "Preview of tonight's Heat and Bucks matchup", "as_of": "2025-02-23T17:33:46.450004+00:00", "relevant": ["espn:43961424"], "id": 64, "split": "dev"}
+{"type": "injury", "question": "What's the latest on LaMelo Ball's injury?", "as_of": "2025-02-21T12:52:27.159802+00:00", "relevant": ["espn:43942588"], "id": 65, "split": "test"}
+{"type": "preview", "question": "Who is out for Trail Blazers vs Mavericks tonight?", "as_of": "2024-12-23T22:14:54.556914+00:00", "relevant": ["espn:43104860"], "id": 66, "split": "dev"}
+{"type": "method", "question": "Does the model beat the closing line?", "as_of": "2026-12-02T15:55:45.296432+00:00", "relevant": ["method:results.md"], "id": 67, "split": "test"}
+{"type": "preview", "question": "Preview of tonight's Rockets and Cavaliers matchup", "as_of": "2025-01-25T19:53:49.290823+00:00", "relevant": ["espn:43554095"], "id": 68, "split": "dev"}
+{"type": "injury", "question": "Giannis Antetokounmpo injury update", "as_of": "2026-03-15T09:10:47.103649+00:00", "relevant": ["espn:48174431", "espn:48205707"], "id": 69, "split": "test"}
+{"type": "preview", "question": "Who is out for Hornets vs Pacers tonight?", "as_of": "2024-12-08T20:51:40.677024+00:00", "relevant": ["espn:42846869"], "id": 70, "split": "dev"}
+{"type": "recap", "question": "Warriors vs Suns result and key performances", "as_of": "2024-12-01T14:00:52.048062+00:00", "relevant": ["espn:42708807"], "id": 71, "split": "test"}
+{"type": "injury", "question": "What's the latest on Darius Garland's injury?", "as_of": "2026-01-19T06:13:27.096954+00:00", "relevant": ["espn:47614914", "espn:47653445"], "id": 72, "split": "dev"}
+{"type": "preview", "question": "Who is out for Bulls vs Knicks tonight?", "as_of": "2025-11-02T21:43:21.114595+00:00", "relevant": ["espn:46798901"], "id": 73, "split": "test"}
+{"type": "injury", "question": "Is Kevin Durant playing tonight?", "as_of": "2026-04-29T08:01:01.449055+00:00", "relevant": ["espn:48622981"], "id": 74, "split": "dev"}
+{"type": "preview", "question": "Trail Blazers at Pelicans tonight: what should I know before the game?", "as_of": "2024-11-04T21:29:42.318673+00:00", "relevant": ["espn:42161847"], "id": 75, "split": "test"}
+{"type": "preview", "question": "Who is out for Nets vs Magic tonight?", "as_of": "2025-11-14T19:02:07.093716+00:00", "relevant": ["espn:46950932"], "id": 76, "split": "dev"}
+{"type": "recap", "question": "Heat vs Jazz result and key performances", "as_of": "2025-01-10T19:57:24.450467+00:00", "relevant": ["espn:43353793"], "id": 77, "split": "test"}
+{"type": "injury", "question": "Is Miles McBride playing tonight?", "as_of": "2026-03-30T07:03:16.968318+00:00", "relevant": ["espn:48342781"], "id": 78, "split": "dev"}
+{"type": "preview", "question": "Preview of tonight's Raptors and Cavaliers matchup", "as_of": "2025-11-13T19:48:09.449756+00:00", "relevant": ["espn:46950946"], "id": 79, "split": "test"}
+{"type": "injury", "question": "What's the latest on Terrence Shannon Jr's injury?", "as_of": "2025-01-14T08:44:51.159962+00:00", "relevant": ["espn:43400420"], "id": 80, "split": "dev"}
+{"type": "recap", "question": "How did the Hawks do against the Mavericks last night?", "as_of": "2026-03-19T08:50:46.474525+00:00", "relevant": ["espn:48245640"], "id": 81, "split": "test"}
+{"type": "preview", "question": "Key storylines for the Bulls hosting the Clippers tonight", "as_of": "2026-01-21T00:15:19.892921+00:00", "relevant": ["espn:47668525"], "id": 82, "split": "dev"}
+{"type": "recap", "question": "How did the Celtics do against the Wizards last night?", "as_of": "2024-12-16T06:41:12.745886+00:00", "relevant": ["espn:42993960"], "id": 83, "split": "test"}
+{"type": "preview", "question": "Who is out for Celtics vs Raptors tonight?", "as_of": "2025-02-25T22:27:25.123635+00:00", "relevant": ["espn:43991258"], "id": 84, "split": "dev"}
+{"type": "preview", "question": "Who is out for Thunder vs Clippers tonight?", "as_of": "2026-04-08T23:01:30.768081+00:00", "relevant": ["espn:48426683"], "id": 85, "split": "test"}
+{"type": "injury", "question": "Is Joel Embiid playing tonight?", "as_of": "2026-03-02T10:26:20.688774+00:00", "relevant": ["espn:48065823"], "id": 86, "split": "dev"}
+{"type": "recap", "question": "Who led the 76ers in scoring in their game with the Jazz?", "as_of": "2026-03-22T20:37:32.220136+00:00", "relevant": ["espn:48275563"], "id": 87, "split": "test"}
+{"type": "preview", "question": "Key storylines for the Heat hosting the Thunder tonight", "as_of": "2026-01-17T23:53:18.387628+00:00", "relevant": ["espn:47627756"], "id": 88, "split": "dev"}
+{"type": "preview", "question": "Who is out for Suns vs Jazz tonight?", "as_of": "2026-11-29T20:04:48.324287+00:00", "relevant": ["espn:50619605"], "id": 89, "split": "test"}
+{"type": "recap", "question": "Who led the Wizards in scoring in their game with the Grizzlies?", "as_of": "2025-12-21T23:15:26.317348+00:00", "relevant": ["espn:47375351"], "id": 90, "split": "dev"}
+{"type": "recap", "question": "Who led the Timberwolves in scoring in their game with the Pelicans?", "as_of": "2025-12-03T17:16:57.613684+00:00", "relevant": ["espn:47184655"], "id": 91, "split": "test"}
+{"type": "method", "question": "How are the player prop projections calibrated against the bookmaker line?", "as_of": "2026-12-02T15:55:45.296432+00:00", "relevant": ["method:results.md"], "id": 92, "split": "dev"}
+{"type": "recap", "question": "What happened in the Kings game against the Spurs?", "as_of": "2024-12-02T18:18:22.363338+00:00", "relevant": ["espn:42729597"], "id": 93, "split": "test"}
+{"type": "injury", "question": "Jalen Williams injury update", "as_of": "2026-05-30T20:12:47.431431+00:00", "relevant": ["espn:48914043"], "id": 94, "split": "dev"}
+{"type": "preview", "question": "Nets at Wizards tonight: what should I know before the game?", "as_of": "2026-01-02T18:10:21.154499+00:00", "relevant": ["espn:47479244"], "id": 95, "split": "test"}
+{"type": "injury", "question": "What's the latest on Evan Mobley's injury?", "as_of": "2025-12-14T02:56:21.685696+00:00", "relevant": ["espn:47296405"], "id": 96, "split": "dev"}
+{"type": "injury", "question": "Is Jalen Suggs playing tonight?", "as_of": "2025-03-01T22:20:34.211619+00:00", "relevant": ["espn:44058376"], "id": 97, "split": "test"}
+{"type": "injury", "question": "Will LaMelo Ball miss the next game?", "as_of": "2024-12-02T02:13:05.533985+00:00", "relevant": ["espn:42698517"], "id": 98, "split": "dev"}
+{"type": "injury", "question": "What's the latest on Jalen Brunson's injury?", "as_of": "2026-09-25T21:22:26.252381+00:00", "relevant": ["espn:50028559"], "id": 99, "split": "test"}
+{"type": "injury", "question": "Is Brandon Clarke playing tonight?", "as_of": "2025-03-22T23:34:20.204039+00:00", "relevant": ["espn:44361428"], "id": 100, "split": "dev"}
+{"type": "preview", "question": "Who is out for Rockets vs Spurs tonight?", "as_of": "2026-03-08T20:16:52.458809+00:00", "relevant": ["espn:48129637"], "id": 101, "split": "test"}
+{"type": "injury", "question": "Is Cam Thomas playing tonight?", "as_of": "2024-11-28T06:41:12.773394+00:00", "relevant": ["espn:42645696"], "id": 102, "split": "dev"}
+{"type": "injury", "question": "Is Jeremy Sochan playing tonight?", "as_of": "2024-11-06T01:58:16.858342+00:00", "relevant": ["espn:42217580"], "id": 103, "split": "test"}
+{"type": "recap", "question": "Kings vs Nuggets result and key performances", "as_of": "2025-03-06T23:04:45.520833+00:00", "relevant": ["espn:44130672"], "id": 104, "split": "dev"}
+{"type": "preview", "question": "Preview of tonight's Knicks and Celtics matchup", "as_of": "2025-05-07T19:00:12.854633+00:00", "relevant": ["espn:45018385"], "id": 105, "split": "test"}
+{"type": "preview", "question": "Preview of tonight's Timberwolves and Nuggets matchup", "as_of": "2026-04-20T23:42:02.888052+00:00", "relevant": ["espn:48529079"], "id": 106, "split": "dev"}
+{"type": "injury", "question": "Will Alex Caruso miss the next game?", "as_of": "2025-10-23T05:13:36.773838+00:00", "relevant": ["espn:46687886"], "id": 107, "split": "test"}
+{"type": "preview", "question": "Bulls at Trail Blazers tonight: what should I know before the game?", "as_of": "2025-01-19T23:43:23.856610+00:00", "relevant": ["espn:43474989"], "id": 108, "split": "dev"}
+{"type": "recap", "question": "Grizzlies vs Bulls result and key performances", "as_of": "2024-11-24T19:13:28.048672+00:00", "relevant": ["espn:42573414"], "id": 109, "split": "test"}
+{"type": "recap", "question": "What happened in the Knicks game against the Pelicans?", "as_of": "2026-03-25T07:51:25.736598+00:00", "relevant": ["espn:48300492"], "id": 110, "split": "dev"}
+{"type": "injury", "question": "Is Trae Young playing tonight?", "as_of": "2025-12-18T00:39:37.692321+00:00", "relevant": ["espn:47306172", "espn:47339715"], "id": 111, "split": "test"}
+{"type": "injury", "question": "What's the latest on Austin Reaves's injury?", "as_of": "2025-12-13T11:17:12.530883+00:00", "relevant": ["espn:47289505"], "id": 112, "split": "dev"}
+{"type": "recap", "question": "What happened in the Kings game against the Jazz?", "as_of": "2026-03-16T19:02:23.622021+00:00", "relevant": ["espn:48220079"], "id": 113, "split": "test"}
+{"type": "recap", "question": "How did the Magic do against the Jazz last night?", "as_of": "2026-11-13T00:01:33.440510+00:00", "relevant": ["espn:50458818"], "id": 114, "split": "dev"}
+{"type": "recap", "question": "How did the Spurs do against the Trail Blazers last night?", "as_of": "2026-04-27T09:54:21.732710+00:00", "relevant": ["espn:48603726"], "id": 115, "split": "test"}
+{"type": "recap", "question": "Who led the Pacers in scoring in their game with the Pistons?", "as_of": "2025-01-17T08:00:51.918412+00:00", "relevant": ["espn:43446015"], "id": 116, "split": "dev"}
+{"type": "injury", "question": "Is Giannis Antetokounmpo playing tonight?", "as_of": "2026-01-24T17:56:44.999316+00:00", "relevant": ["espn:47711716"], "id": 117, "split": "test"}
+{"type": "recap", "question": "What happened in the Trail Blazers game against the Hawks?", "as_of": "2024-11-18T18:23:20.377439+00:00", "relevant": ["espn:42454971"], "id": 118, "split": "dev"}
+{"type": "recap", "question": "What happened in the Bulls game against the Nets?", "as_of": "2025-12-04T14:05:25.702900+00:00", "relevant": ["espn:47196776"], "id": 119, "split": "test"}
+{"type": "injury", "question": "Aaron Gordon injury update", "as_of": "2025-05-19T03:32:56.022651+00:00", "relevant": ["espn:45183912", "espn:45206936", "espn:45210870"], "id": 120, "split": "dev"}
+{"type": "preview", "question": "Preview of tonight's Wizards and Warriors matchup", "as_of": "2025-01-18T22:31:01.205293+00:00", "relevant": ["espn:43448858"], "id": 121, "split": "test"}
+{"type": "recap", "question": "How did the Jazz do against the Timberwolves last night?", "as_of": "2026-03-19T11:22:24.205272+00:00", "relevant": ["espn:48245557"], "id": 122, "split": "dev"}
+{"type": "injury", "question": "Is AJ Dybantsa playing tonight?", "as_of": "2026-10-20T21:26:13.665462+00:00", "relevant": ["espn:50200909", "espn:50229436"], "id": 123, "split": "test"}
+{"type": "recap", "question": "What happened in the 76ers game against the Heat?", "as_of": "2025-02-06T14:33:37.678399+00:00", "relevant": ["espn:43711819"], "id": 124, "split": "dev"}
+{"type": "injury", "question": "Is Giannis Antetokounmpo playing tonight?", "as_of": "2025-12-04T19:00:33.706251+00:00", "relevant": ["espn:44742609", "espn:44994235", "espn:47195393", "espn:47201655"], "id": 125, "split": "test"}
+{"type": "recap", "question": "Cavaliers vs Nets result and key performances", "as_of": "2025-10-25T16:53:22.415810+00:00", "relevant": ["espn:46715166"], "id": 126, "split": "dev"}
+{"type": "injury", "question": "What's the latest on Victor Wembanyama's injury?", "as_of": "2026-04-03T20:55:26.173072+00:00", "relevant": ["espn:48380360"], "id": 127, "split": "test"}
+{"type": "preview", "question": "Key storylines for the Lakers hosting the Rockets tonight", "as_of": "2026-04-22T00:19:29.626914+00:00", "relevant": ["espn:48538300"], "id": 128, "split": "dev"}
+{"type": "recap", "question": "Who led the Nuggets in scoring in their game with the Jazz?", "as_of": "2026-03-03T12:49:43.715529+00:00", "relevant": ["espn:48086432"], "id": 129, "split": "test"}
+{"type": "recap", "question": "What happened in the Grizzlies game against the Clippers?", "as_of": "2024-12-24T14:27:20.810720+00:00", "relevant": ["espn:43135193"], "id": 130, "split": "dev"}
+{"type": "injury", "question": "Corey Kispert injury update", "as_of": "2025-03-19T01:50:15.044493+00:00", "relevant": ["espn:44305845"], "id": 131, "split": "test"}
+{"type": "recap", "question": "How did the Grizzlies do against the Trail Blazers last night?", "as_of": "2026-02-07T19:15:40.039496+00:00", "relevant": ["espn:47854571"], "id": 132, "split": "dev"}
+{"type": "preview", "question": "Preview of tonight's Raptors and Pacers matchup", "as_of": "2025-11-15T21:16:35.857446+00:00", "relevant": ["espn:46961859"], "id": 133, "split": "test"}
+{"type": "preview", "question": "Who is out for Rockets vs Raptors tonight?", "as_of": "2024-12-22T20:03:29.633918+00:00", "relevant": ["espn:43086549"], "id": 134, "split": "dev"}
+{"type": "preview", "question": "Knicks at Hornets tonight: what should I know before the game?", "as_of": "2025-03-20T17:59:33.006464+00:00", "relevant": ["espn:44324802"], "id": 135, "split": "test"}
+{"type": "method", "question": "What are the known limitations of the betting model?", "as_of": "2026-12-02T15:55:45.296432+00:00", "relevant": ["method:results.md"], "id": 136, "split": "dev"}
+{"type": "preview", "question": "Timberwolves at Knicks tonight: what should I know before the game?", "as_of": "2025-01-17T21:13:06.951771+00:00", "relevant": ["espn:43434934"], "id": 137, "split": "test"}
+{"type": "recap", "question": "How did the Pelicans do against the Cavaliers last night?", "as_of": "2025-12-24T18:24:10.623107+00:00", "relevant": ["espn:47403158"], "id": 138, "split": "dev"}
+{"type": "recap", "question": "What happened in the Lakers game against the Trail Blazers?", "as_of": "2024-12-09T12:38:08.309196+00:00", "relevant": ["espn:42866760"], "id": 139, "split": "test"}
+{"type": "recap", "question": "Who led the Nets in scoring in their game with the Raptors?", "as_of": "2025-01-02T07:16:46.832247+00:00", "relevant": ["espn:43254485"], "id": 140, "split": "dev"}
+{"type": "injury", "question": "Will Stephen Curry miss the next game?", "as_of": "2026-03-11T22:51:48.055971+00:00", "relevant": ["espn:48176280"], "id": 141, "split": "test"}
+{"type": "preview", "question": "Preview of tonight's 76ers and Suns matchup", "as_of": "2024-11-04T21:33:23.387045+00:00", "relevant": ["espn:42161857"], "id": 142, "split": "dev"}
+{"type": "recap", "question": "What happened in the Jazz game against the Raptors?", "as_of": "2025-03-15T17:55:46.704921+00:00", "relevant": ["espn:44258387"], "id": 143, "split": "test"}
+{"type": "recap", "question": "What happened in the Knicks game against the Magic?", "as_of": "2026-10-26T13:53:21.474919+00:00", "relevant": ["espn:50283895"], "id": 144, "split": "dev"}
+{"type": "recap", "question": "Cavaliers vs Bulls result and key performances", "as_of": "2025-03-05T14:26:56.709165+00:00", "relevant": ["espn:44115172"], "id": 145, "split": "test"}
+{"type": "recap", "question": "Nets vs Pelicans result and key performances", "as_of": "2024-11-12T10:32:33.817170+00:00", "relevant": ["espn:42338806"], "id": 146, "split": "dev"}
+{"type": "preview", "question": "Who is out for Clippers vs Knicks tonight?", "as_of": "2025-03-26T18:32:27.294233+00:00", "relevant": ["espn:44411304"], "id": 147, "split": "test"}
+{"type": "injury", "question": "Is Brandon Miller playing tonight?", "as_of": "2026-05-07T08:59:39.246742+00:00", "relevant": ["espn:48696969"], "id": 148, "split": "dev"}
+{"type": "recap", "question": "Cavaliers vs Magic result and key performances", "as_of": "2026-03-12T20:33:27.505455+00:00", "relevant": ["espn:48179959"], "id": 149, "split": "test"}
+{"type": "preview", "question": "Preview of tonight's Nuggets and Pacers matchup", "as_of": "2025-02-24T18:32:21.728537+00:00", "relevant": ["espn:43991272"], "id": 150, "split": "dev"}
+{"type": "preview", "question": "Who is out for Magic vs Hawks tonight?", "as_of": "2025-11-04T22:16:38.230358+00:00", "relevant": ["espn:46828318"], "id": 151, "split": "test"}
+{"type": "preview", "question": "Who is out for Knicks vs Celtics tonight?", "as_of": "2024-10-22T19:01:57.805622+00:00", "relevant": ["espn:41917781"], "id": 152, "split": "dev"}
+{"type": "preview", "question": "Preview of tonight's Timberwolves and Magic matchup", "as_of": "2026-04-08T19:42:51.204003+00:00", "relevant": ["espn:48426602"], "id": 153, "split": "test"}
+{"type": "preview", "question": "Who is out for Knicks vs Wizards tonight?", "as_of": "2024-12-30T19:37:07.131381+00:00", "relevant": ["espn:43204172"], "id": 154, "split": "dev"}
+{"type": "injury", "question": "What's the latest on Mitchell Robinson's injury?", "as_of": "2026-07-05T18:24:57.367580+00:00", "relevant": ["espn:49276080"], "id": 155, "split": "test"}

@@ -5,10 +5,11 @@ Rules: current state only. Replace stale lines. Max 60 lines. Details go in `doc
 Portfolio project: NBA stats + betting analysis + RAG (embeddings, vector DB, rerank, retrieval evals) + statistical projections. Free or very cheap. Analysis only, places no bets.
 
 ## Now
-Remote: github.com/FilipCichosz/nba-betting-rag (private, main). Phases 1-3 pushed. Phase 4 done, NOT committed yet (commit only when user says).
-Phase 4: corpus 19,221 docs / 79,338 chunks, all embedded (BGE-M3, 1024-d, HNSW), keyword/dense/hybrid search with as_of.
+Remote: github.com/FilipCichosz/nba-betting-rag (private, main). Phases 1-4 pushed. Phase 5 done, NOT committed (commit only when user says).
+Phase 5: 156 labelled Qs (eval/questions.jsonl), test nDCG@10: hybrid 0.29 -> +recency(2d)+entities 0.95 (default); reranker adds nothing once recency is on. See docs/retrieval.md.
+Slate: `model.slate` = today's ESPN props + projections + calibrated P + EV + injury headlines -> data/slates/. 12-02: 954 props, 0 at EV>=3% (closing-line weights small, as holdout said).
 Open issue: Postgres data sits in Docker's disk on C: (docker_data.vhdx, 9.4 GB; C: ~5 GB free). Fix = Docker Desktop > Settings > Resources > Advanced > disk image location -> F: (user's call). pip cache on C: 1.4 GB (from 12-01).
-NEXT phase 5: retrieval evals first (~150 labelled Qs, Recall@k/MRR/nDCG), then fixes: recency weighting, team/player filters from the question, reranker (bge-reranker-v2-m3 ~2.3 GB, ask first). Generic "betting picks" stories crowd results now.
+NEXT phase 6: Gemini tool-use layer (no GEMINI_API_KEY in .env yet: user must add), API + UI. Ideas: free-form historical eval Qs; log slate picks to track CLV.
 Holdout already scored (and rescored after a bug fix): do not tune on 2025-26+ any more.
 
 ## Decisions
@@ -21,8 +22,8 @@ Holdout already scored (and rescored after a bug fix): do not tune on 2025-26+ a
 - `sql/*.sql` schema, re-run in order, must be idempotent | `src/nbarag/db.py` connect/migrate/upsert
 - `src/nbarag/ingest/nba_stats.py` stats; `espn_fetch.py` -> `data/raw/espn/`, `espn_load.py` parses; raw parquet cache `data/raw/nba/` | `tests/test_data.py` DB checks
 - Tables: teams, players, games (tipoff_utc = as_of cutoff), team_game, player_game (147,730), espn_events, espn_athletes, game_odds (31,707), player_props (1.29M), player_absences (20,709)
-- `src/nbarag/ingest/news_fetch.py` (daily archive + injury snapshot) `src/nbarag/rag/`: `corpus.py` (docs+chunks) `embed.py` `search.py` (keyword|dense|hybrid RRF, Filters.as_of)
-- `src/nbarag/model/`: `features.py` (leak-free) `train.py` (walk-forward, ~15 min, -> data/projections.parquet) `dist.py` (neg. binomial) `evaluate.py dev|holdout` `predict.py [days]` -> projections table
+- `src/nbarag/ingest/news_fetch.py` (daily archive + injury snapshot) `src/nbarag/rag/`: `corpus.py` (docs+chunks) `embed.py` `search.py` (hybrid RRF + Options: half_life, Entities, Reranker; Filters.as_of) `evalset.py` `evaluate.py dev|test`
+- `src/nbarag/model/`: `features.py` (leak-free) `train.py` (walk-forward, ~15 min, -> data/projections.parquet) `dist.py` (neg. binomial) `evaluate.py dev|holdout` `predict.py [days]` -> projections table `slate.py` (game day, see README)
 - Run: `docker compose up -d --wait`; `.venv/Scripts/python -m nbarag.ingest.nba_stats 2026-27`; then `espn_fetch 2026-27`, `espn_load 2026-27`; `.venv/Scripts/python -m pytest`
 
 ## Design rules
@@ -36,12 +37,11 @@ Holdout already scored (and rescored after a bug fix): do not tune on 2025-26+ a
 - [x] 2 ESPN odds/props ingest + ID mapping
 - [x] 3 projections: minutes x rate -> distribution -> de-vig -> edge; Brier/log loss/calibration/CLV
 - [x] 4 RAG corpus, chunking, embeddings, BM25 + dense hybrid
-- [ ] 5 rerank + evals: ~150 labelled Qs, Recall@k/MRR/nDCG, ablations, faithfulness
+- [x] 5 retrieval evals + recency/entities/rerank ablations + daily slate (faithfulness -> phase 6)
 - [ ] 6 LLM tool-use layer + API + UI
 - [ ] 7 CI, README, demo
-
-- News archive: now.core.api.espn.com/v1/sports/news?sport=basketball&dates=YYYYMMDD&limit=50&offset=N, keep leagueId 46. Previews always before tip. Injury notes: current snapshot only
 ## Endpoints
+- News archive: now.core.api.espn.com/v1/sports/news?sport=basketball&dates=YYYYMMDD&limit=50&offset=N, keep leagueId 46. Previews always before tip. Injury notes: current snapshot only
 - ESPN odds: `sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{id}/competitions/{id}/odds`; props via `propBets.$ref` (paginated)
 
 ## Gotchas

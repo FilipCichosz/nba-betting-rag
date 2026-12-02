@@ -1,12 +1,21 @@
 """Retrieval over the chunk table. Every query takes an as_of time: nothing written later is seen.
 
 Modes: keyword (Postgres full text), dense (BGE-M3 vectors), hybrid (reciprocal rank fusion).
+Options on top of hybrid, each measured in docs/retrieval_eval.md:
+  half_life  favour recent text: extra retrievers limited to the last RECENT_DAYS, then every
+             score is multiplied by 0.5 ** (age in days / half_life)
+  entities   teams and players named in the question add retrievers filtered to them
+  rerank     a cross-encoder (bge-reranker-v2-m3) re-scores the top RERANK_N chunks
 CLI: python -m nbarag.rag.search "query" [--as-of 2026-01-15T23:00Z] [--mode hybrid] [-k 5]
+     [--half-life 2] [--entities] [--rerank]
 """
 
 import argparse
-from dataclasses import dataclass, field
-from datetime import UTC, datetime
+import math
+import re
+import unicodedata
+from dataclasses import dataclass, field, replace
+from datetime import UTC, datetime, timedelta
 
 import pandas as pd
 
@@ -14,6 +23,8 @@ from ..db import connect
 
 RRF_K = 60  # standard constant: damps the influence of exact rank positions
 POOL = 50  # candidates taken from each retriever before fusion
+RECENT_DAYS = 14
+RERANK_N = 30
 
 
 @dataclass
@@ -99,33 +110,123 @@ def attach(conn, hits: list[Hit]) -> list[Hit]:
     return hits
 
 
+def _fold(s: str) -> str:
+    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+
+
+class Entities:
+    """Find teams and players named in a question (full player names; team nickname or city)."""
+
+    def __init__(self, conn) -> None:
+        self.teams: list[tuple[re.Pattern, int]] = []
+        names = conn.execute("SELECT team_id, name FROM teams").fetchall()
+        cities = [n.rsplit(" ", 2 if n.endswith("Trail Blazers") else 1)[0] for _, n in names]
+        same = [{"LA": "Los Angeles"}.get(c, c) for c in cities]  # "LA Clippers" vs Lakers
+        for (tid, name), city, key in zip(names, cities, same, strict=True):
+            nick = name[len(city):].strip()
+            alts = [name, nick] + ([city] if same.count(key) == 1 else [])
+            self.teams.append((re.compile(r"\b(" + "|".join(map(re.escape, map(_fold, alts)))
+                                          + r")\b"), tid))
+        self.players = {_fold(n): pid for pid, n in conn.execute(
+            "SELECT player_id, name FROM players")}
+        self.player_re = re.compile(r"\b(" + "|".join(
+            map(re.escape, sorted(self.players, key=len, reverse=True))) + r")\b")
+
+    def find(self, query: str) -> tuple[list[int], list[int]]:
+        q = _fold(query)
+        return ([tid for pat, tid in self.teams if pat.search(q)],
+                [self.players[m] for m in dict.fromkeys(self.player_re.findall(q))])
+
+
+class Reranker:
+    MODEL = "BAAI/bge-reranker-v2-m3"
+
+    def __init__(self) -> None:
+        import torch
+        from sentence_transformers import CrossEncoder
+
+        from .. import config  # noqa: F401 - model files go to data/hf on drive F:
+
+        cuda = torch.cuda.is_available()
+        self.model = CrossEncoder(self.MODEL, max_length=512, device="cuda" if cuda else "cpu",
+                                  model_kwargs={"torch_dtype": torch.float16} if cuda else {})
+
+    def __call__(self, query: str, texts: list[str]) -> list[float]:
+        raw = self.model.predict([(query, t) for t in texts], batch_size=16,
+                                 show_progress_bar=False)
+        return [1 / (1 + math.exp(-float(x))) if not 0 <= x <= 1 else float(x) for x in raw]
+
+
+@dataclass
+class Options:
+    half_life: float | None = None  # days
+    entities: Entities | None = None
+    rerank: Reranker | None = None
+
+
+def decay(age_days: float, half_life: float | None) -> float:
+    return 1.0 if not half_life else 0.5 ** (max(age_days, 0.0) / half_life)
+
+
 def search(conn, query: str, f: Filters, mode: str = "hybrid", k: int = 10,
-           embed=None) -> list[Hit]:
-    """embed: callable str -> vector, required for dense and hybrid."""
+           embed=None, opt: Options | None = None, vector=None) -> list[Hit]:
+    """embed: callable str -> vector, required for dense and hybrid (or pass vector)."""
+    opt = opt or Options()
     if mode == "keyword":
-        hits = keyword(conn, query, f)
-    elif mode == "dense":
-        hits = dense(conn, embed(query), f)
-    elif mode == "hybrid":
-        hits = fuse(("keyword", keyword(conn, query, f)), ("dense", dense(conn, embed(query), f)))
-    else:
+        return attach(conn, keyword(conn, query, f)[:k])
+    vec = vector if vector is not None else embed(query)
+    if mode == "dense":
+        return attach(conn, dense(conn, vec, f)[:k])
+    if mode != "hybrid":
         raise ValueError(mode)
-    return attach(conn, hits[:k])
+    filters = {"": f}
+    if opt.half_life:
+        filters["_recent"] = replace(f, since=f.as_of - timedelta(days=RECENT_DAYS))
+    if opt.entities:
+        teams, players = opt.entities.find(query)
+        if players:
+            filters["_player"] = replace(f, player_ids=players)
+        if teams:
+            filters["_team"] = replace(f, team_ids=teams)
+    lists = []
+    for tag, g in filters.items():
+        lists += [("keyword" + tag, keyword(conn, query, g)), ("dense" + tag, dense(conn, vec, g))]
+    hits = attach(conn, fuse(*lists, k=POOL * len(lists)))
+    for h in hits:
+        h.score *= decay((f.as_of - h.available_at).total_seconds() / 86400, opt.half_life)
+    hits.sort(key=lambda h: (-h.score, h.chunk_id))
+    if opt.rerank:
+        top = hits[:RERANK_N]
+        rel = opt.rerank(query, [f"{h.context}\n{h.text}" for h in top])
+        for h, r in zip(top, rel, strict=True):
+            h.ranks["rerank"] = r
+            h.score = r * decay((f.as_of - h.available_at).total_seconds() / 86400,
+                                opt.half_life)
+        hits = sorted(top, key=lambda h: (-h.score, h.chunk_id))
+    return hits[:k]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("query")
     ap.add_argument("--as-of", type=pd.Timestamp, default=pd.Timestamp(datetime.now(UTC)))
-    ap.add_argument("--mode", default="keyword", choices=["keyword", "dense", "hybrid"])
+    ap.add_argument("--mode", default="hybrid", choices=["keyword", "dense", "hybrid"])
     ap.add_argument("-k", type=int, default=5)
+    # Defaults = best on the dev questions (docs/retrieval_eval_dev.md). Use --half-life 0 for
+    # historical questions, where favouring recent text is wrong.
+    ap.add_argument("--half-life", type=float, default=2.0, help="days; 0 turns recency off")
+    ap.add_argument("--no-entities", action="store_true")
+    ap.add_argument("--rerank", action="store_true")
     a = ap.parse_args()
     embed = None
     if a.mode != "keyword":
         from .embed import Embedder
         embed = Embedder().query
     with connect() as conn:
-        for h in search(conn, a.query, Filters(a.as_of.to_pydatetime()), a.mode, a.k, embed):
+        opt = Options(a.half_life or None, None if a.no_entities else Entities(conn),
+                      Reranker() if a.rerank else None)
+        for h in search(conn, a.query, Filters(a.as_of.to_pydatetime()), a.mode, a.k, embed,
+                        opt):
             print(f"{h.score:.4f} {h.context}\n    {h.text[:300]}\n")
 
 
