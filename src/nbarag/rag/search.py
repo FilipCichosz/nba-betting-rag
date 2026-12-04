@@ -110,6 +110,11 @@ def attach(conn, hits: list[Hit]) -> list[Hit]:
     return hits
 
 
+ALIASES = {"Timberwolves": ["Wolves", "T-Wolves"], "76ers": ["Sixers"], "Trail Blazers":
+           ["Blazers"], "Cavaliers": ["Cavs"], "Mavericks": ["Mavs"], "Grizzlies": ["Grizz"],
+           "Pelicans": ["Pels"], "Warriors": ["Dubs"], "Thunder": ["OKC"]}
+
+
 def _fold(s: str) -> str:
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
 
@@ -124,7 +129,7 @@ class Entities:
         same = [{"LA": "Los Angeles"}.get(c, c) for c in cities]  # "LA Clippers" vs Lakers
         for (tid, name), city, key in zip(names, cities, same, strict=True):
             nick = name[len(city):].strip()
-            alts = [name, nick] + ([city] if same.count(key) == 1 else [])
+            alts = [name, nick, *ALIASES.get(nick, [])] + ([city] if same.count(key) == 1 else [])
             self.teams.append((re.compile(r"\b(" + "|".join(map(re.escape, map(_fold, alts)))
                                           + r")\b"), tid))
         self.players = {_fold(n): pid for pid, n in conn.execute(

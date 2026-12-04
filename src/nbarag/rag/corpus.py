@@ -184,20 +184,21 @@ def main() -> None:
         chunks = [c for d in docs for c in chunk_rows(d, tricode)]
         ddf, cdf = pd.DataFrame(docs), pd.DataFrame(chunks)
         with conn.transaction():
-            # Keep embeddings where the embedded text is unchanged; drop everything else.
-            old = conn.execute("SELECT chunk_id, context || text, embedding::text FROM chunks "
-                               "WHERE embedding IS NOT NULL").fetchall()
-            conn.execute("DELETE FROM documents")
-            upsert(conn, "documents", ddf, ["doc_id"])
-            upsert(conn, "chunks", cdf, ["chunk_id"])
-            keep = {cid: emb for cid, txt, emb in old}
+            # Only new or changed chunks are rewritten, so unchanged ones keep their embedding.
+            old = dict(conn.execute("SELECT chunk_id, context || text FROM chunks").fetchall())
             new_txt = dict(zip(cdf["chunk_id"], cdf["context"] + cdf["text"], strict=True))
-            same = [(emb, cid) for cid, txt, emb in old if new_txt.get(cid) == txt]
-            with conn.cursor() as cur:
-                cur.executemany("UPDATE chunks SET embedding = %s::vector WHERE chunk_id = %s",
-                                same)
-        log.info("%d documents, %d chunks, kept %d of %d embeddings; by type %s", len(ddf),
-                 len(cdf), len(same), len(keep), ddf["doc_type"].value_counts().to_dict())
+            gone = [cid for cid, txt in old.items() if new_txt.get(cid) != txt]
+            conn.execute("DELETE FROM documents WHERE NOT (doc_id = ANY(%s))",
+                         [list(ddf["doc_id"])])
+            conn.execute("DELETE FROM chunks WHERE chunk_id = ANY(%s)", [gone])
+            upsert(conn, "documents", ddf, ["doc_id"])
+            fresh = cdf[[old.get(c) != t for c, t in zip(cdf["chunk_id"],
+                                                         cdf["context"] + cdf["text"],
+                                                         strict=True)]]
+            upsert(conn, "chunks", fresh, ["chunk_id"])
+        log.info("%d documents, %d chunks: %d new or changed, %d removed; by type %s", len(ddf),
+                 len(cdf), len(fresh), len(old.keys() - new_txt.keys()),
+                 ddf["doc_type"].value_counts().to_dict())
 
 
 if __name__ == "__main__":

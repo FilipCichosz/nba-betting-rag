@@ -11,6 +11,7 @@ Writes data/slates/<date>.csv. Analysis only: the holdout showed no edge against
 """
 
 import argparse
+import json
 import logging
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -32,9 +33,24 @@ log = logging.getLogger("slate")
 ET = "America/New_York"
 
 
+CAL_CACHE = ROOT / "data" / "calibration.json"
+
+
 def calibration(conn) -> dict[str, tuple[float, float]]:
     """Per market (a, b): logit cal = logit book + a + b * (logit model - logit book), fitted on
-    every past closing line with a result. Thin markets borrow the all-market fit."""
+    every past closing line with a result. Thin markets borrow the all-market fit.
+    Cached in data/calibration.json until train.py rewrites the projections file."""
+    stamp = OUT.stat().st_mtime
+    if CAL_CACHE.exists():
+        cached = json.loads(CAL_CACHE.read_text())
+        if cached["stamp"] == stamp:
+            return {k: tuple(v) for k, v in cached["cal"].items()}
+    out = _fit_calibration(conn)
+    CAL_CACHE.write_text(json.dumps({"stamp": stamp, "cal": out}))
+    return out
+
+
+def _fit_calibration(conn) -> dict[str, tuple[float, float]]:
     pr = pd.read_parquet(OUT, columns=["game_id", "player_id", "market", "mu", "alpha", "y"])
     d = with_probs(pr, load_props(conn))
     d = d[d["close_ok"] & (d["y"] != d["close_line"])]
@@ -43,7 +59,7 @@ def calibration(conn) -> dict[str, tuple[float, float]]:
     y = (d["y"] > d["close_line"]).to_numpy(float)
 
     def fit(m):
-        return tuple(newton(base[m], [np.ones(m.sum()), gap[m]], y[m]))
+        return tuple(float(x) for x in newton(base[m], [np.ones(m.sum()), gap[m]], y[m]))
 
     out = {"ALL": fit(np.ones(len(d), bool))}
     for mk in d["market"].unique():
@@ -111,6 +127,39 @@ def news(conn, names: list[str], as_of: datetime) -> dict[str, list[str]]:
     return out
 
 
+class SlateError(RuntimeError):
+    """A step the user has to run first, or lines that do not exist yet."""
+
+
+def path_for(day: str):
+    return ROOT / "data" / "slates" / f"{day}.csv"
+
+
+def build(conn, day: str) -> pd.DataFrame:
+    """Score every prop for `day`'s remaining games and save the CSV. Raises SlateError."""
+    games = todays_games(conn, day)
+    if games.empty:
+        raise SlateError(f"no games left on {day} (refresh the schedule: nba_stats 2026-27)")
+    proj = _read(conn, """
+        SELECT DISTINCT ON (pr.game_id, pr.player_id, pr.market) pr.game_id, pr.player_id,
+          pr.market, pr.mu, pr.alpha, pr.minutes, p.name, t.tricode AS team
+        FROM projections pr JOIN players p USING (player_id) JOIN teams t USING (team_id)
+        WHERE pr.game_id = ANY(%s) ORDER BY pr.game_id, pr.player_id, pr.market,
+          pr.created_at DESC""", (list(games["game_id"]),))
+    if proj.empty:
+        raise SlateError(f"no projections for {day}: run python -m nbarag.model.predict 1")
+    props = current_props(conn, games, day)
+    if props.empty:
+        raise SlateError(f"ESPN has no prop lines yet for {day}; try closer to tip-off")
+    d = score(props, proj, calibration(conn))
+    d["fetched_at"] = pd.Timestamp.now("UTC")
+    out = path_for(day)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    d.to_csv(out, index=False, encoding="utf-8-sig")  # opens cleanly in Excel
+    log.info("%d games, %d props matched to projections. Saved %s", len(games), len(d), out)
+    return d
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     ap = argparse.ArgumentParser()
@@ -120,30 +169,13 @@ def main() -> None:
     ap.add_argument("--no-news", action="store_true")
     a = ap.parse_args()
     with connect() as conn:
-        games = todays_games(conn, a.date)
-        if games.empty:
-            log.info("no games left on %s (refresh the schedule with nba_stats 2026-27?)", a.date)
+        try:
+            d = build(conn, a.date)
+        except SlateError as e:
+            log.info("%s", e)
             return
-        proj = _read(conn, """
-            SELECT DISTINCT ON (pr.game_id, pr.player_id, pr.market) pr.game_id, pr.player_id,
-              pr.market, pr.mu, pr.alpha, pr.minutes, p.name, t.tricode AS team
-            FROM projections pr JOIN players p USING (player_id) JOIN teams t USING (team_id)
-            WHERE pr.game_id = ANY(%s) ORDER BY pr.game_id, pr.player_id, pr.market,
-              pr.created_at DESC""", (list(games["game_id"]),))
-        if proj.empty:
-            log.info("no projections for %s: run python -m nbarag.model.predict 1", a.date)
-            return
-        props = current_props(conn, games, a.date)
-        if props.empty:
-            log.info("ESPN has no prop lines yet for %s; try again closer to tip-off", a.date)
-            return
-        d = score(props, proj, calibration(conn))
-        out = ROOT / "data" / "slates" / f"{a.date}.csv"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        d.to_csv(out, index=False, encoding="utf-8-sig")  # opens cleanly in Excel
         picks = d[d["ev"] >= a.min_edge].head(a.top)
-        log.info("%d games, %d props matched to projections, %d at EV >= %.0f%%. Saved %s",
-                 len(games), len(d), (d["ev"] >= a.min_edge).sum(), 100 * a.min_edge, out)
+        log.info("%d at EV >= %.0f%%", (d["ev"] >= a.min_edge).sum(), 100 * a.min_edge)
         show = picks.assign(
             odds=np.where(picks["pick"] == "over", picks["over_price"], picks["under_price"]),
             **{c: picks[c].round(2) for c in ("mu", "minutes")},

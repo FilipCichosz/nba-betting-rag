@@ -5,17 +5,17 @@ Rules: current state only. Replace stale lines. Max 60 lines. Details go in `doc
 Portfolio project: NBA stats + betting analysis + RAG (embeddings, vector DB, rerank, retrieval evals) + statistical projections. Free or very cheap. Analysis only, places no bets.
 
 ## Now
-Remote: github.com/FilipCichosz/nba-betting-rag (private, main). Phases 1-4 pushed. Phase 5 done, NOT committed (commit only when user says).
-Phase 5: 156 labelled Qs (eval/questions.jsonl), test nDCG@10: hybrid 0.29 -> +recency(2d)+entities 0.95 (default); reranker adds nothing once recency is on. See docs/retrieval.md.
-Slate: `model.slate` = today's ESPN props + projections + calibrated P + EV + injury headlines -> data/slates/. 12-02: 954 props, 0 at EV>=3% (closing-line weights small, as holdout said).
+Remote: github.com/FilipCichosz/nba-betting-rag (private, main). Phases 1-5 pushed. Phase 6 done, NOT committed (commit only when user says).
+Phase 5: 156 labelled Qs (eval/questions.jsonl), test nDCG@10: hybrid 0.29 -> +recency(2d)+entities 0.95 (default); reranker adds nothing once recency is on. See docs/retrieval.md. Slate: `model.slate` = today's ESPN props + projections + calibrated P + EV + injury headlines -> data/slates/. 12-02: 954 props, 0 at EV>=3% (closing-line weights small, as holdout said).
 Open issue: Postgres data sits in Docker's disk on C: (docker_data.vhdx, 9.4 GB; C: ~5 GB free). Fix = Docker Desktop > Settings > Resources > Advanced > disk image location -> F: (user's call). pip cache on C: 1.4 GB (from 12-01).
-NEXT phase 6: Gemini tool-use layer (no GEMINI_API_KEY in .env yet: user must add), API + UI. Ideas: free-form historical eval Qs; log slate picks to track CLV.
+Phase 6: `agent/` (llm.py Gemini REST + fallback/cooldown, tools.py games|slate|player|team|news, agent.py loop), `api.py` FastAPI, `ui/app.py` Streamlit, `scripts/app.ps1`. Free tier: flash often 503 -> flash-lite answers (~25-40 s/question).
+NEXT phase 7: CI (GitHub Actions, non-db tests), README polish, demo. Ideas: faithfulness eval of answers vs tool outputs; log slate picks to track CLV; free-form historical eval Qs.
 Holdout already scored (and rescored after a bug fix): do not tune on 2025-26+ any more.
 
 ## Decisions
 - Everything on F: (user rule): HF_HOME/CUDA cache set in config.py; for pip set PIP_CACHE_DIR, TMP, TEMP to data/ dirs
 - Data: nba_api + ESPN ($0). Stack B: Postgres/pgvector, FastAPI, Streamlit, local BGE-M3 + BGE reranker
-- LLM: Gemini free tier (key in .env, only needed phase 6; check limits/models then). Keep LLM behind one small interface
+- LLM: Gemini free tier (key in .env, format "AQ." not "AIza": secret-scan both; check limits/models in phase 6). Keep LLM behind one small interface
 - Seasons 2021-22..2026-27. DB port 5434, container nbarag-db
 
 ## Code map
@@ -38,7 +38,7 @@ Holdout already scored (and rescored after a bug fix): do not tune on 2025-26+ a
 - [x] 3 projections: minutes x rate -> distribution -> de-vig -> edge; Brier/log loss/calibration/CLV
 - [x] 4 RAG corpus, chunking, embeddings, BM25 + dense hybrid
 - [x] 5 retrieval evals + recency/entities/rerank ablations + daily slate (faithfulness -> phase 6)
-- [ ] 6 LLM tool-use layer + API + UI
+- [x] 6 LLM tool-use layer + API + UI (corpus rebuild now incremental: 10 min -> 30 s)
 - [ ] 7 CI, README, demo
 ## Endpoints
 - News archive: now.core.api.espn.com/v1/sports/news?sport=basketball&dates=YYYYMMDD&limit=50&offset=N, keep leagueId 46. Previews always before tip. Injury notes: current snapshot only
