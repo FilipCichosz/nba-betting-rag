@@ -4,6 +4,7 @@ comes from the news search. Every tool respects ctx.as_of and registers citable 
 
 import difflib
 import json
+import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
@@ -18,6 +19,8 @@ STATS = ["minutes", "pts", "reb", "ast", "fg3m", "stl", "blk", "tov"]
 MARKETS = ["pts", "reb", "ast", "fg3m", "stl", "blk", "tov", "pts_reb", "pts_ast", "reb_ast",
            "pts_reb_ast", "stl_blk"]
 SLATE_FRESH = timedelta(hours=2)  # older saved lines are re-fetched from ESPN
+FAILED_S = 600
+FAILED: dict[str, tuple[float, str]] = {}  # day -> (when, why) of the last failed refresh
 
 
 @dataclass
@@ -99,16 +102,31 @@ def slate(ctx: Context, date: str | None = None, player: str | None = None,
           limit: int = 15) -> dict:
     day = date or et_day(ctx.as_of)
     path = sl.path_for(day)
-    d = pd.read_csv(path) if path.exists() else None
+    d, note = None, None
+    if path.exists():
+        d = pd.read_csv(path)
+        if "fetched_at" not in d:  # slates saved before the column existed
+            d["fetched_at"] = pd.Timestamp(path.stat().st_mtime, unit="s", tz="UTC")
     stale = d is None or (pd.Timestamp.now("UTC") - pd.to_datetime(d["fetched_at"].iloc[0])
                           > SLATE_FRESH)
-    if stale:
-        if not ctx.live:
-            return {"error": f"no saved slate for {day}; historical lines are not in the slate"}
+    failed = FAILED.get(day)
+    if d is not None and day < et_day(datetime.now(UTC)):
+        note = "archived slate: lines as saved before the games, not refreshed"
+    elif failed and time.time() - failed[0] < FAILED_S:  # ESPN fetches are slow: don't repeat
+        if d is None:
+            return {"error": failed[1]}
+        note = f"showing lines saved earlier; refresh failed: {failed[1]}"
+    elif stale and ctx.live:
         try:
             d = sl.build(ctx.conn, day)
+            FAILED.pop(day, None)
         except sl.SlateError as e:
-            return {"error": str(e)}
+            FAILED[day] = (time.time(), str(e))
+            if d is None:
+                return {"error": str(e)}
+            note = f"showing lines saved earlier; refresh failed: {e}"
+    if d is None:
+        return {"error": f"no saved slate for {day}; historical lines are not in the slate"}
     if player:
         hit = find_player(ctx, player)
         if not hit:
@@ -132,6 +150,7 @@ def slate(ctx: Context, date: str | None = None, player: str | None = None,
     cols = ["name", "team", "market", "line", "pick", "ev", "cal_p", "book_p", "model_p", "mu",
             "minutes", "over_price", "under_price", "favourite"]
     return {"source": ref, "date": day, "lines_fetched_utc": str(fetched)[:16],
+            **({"note": note} if note else {}),
             "how_to_read": "Prices are decimal odds: the LOWER price is the side the book thinks "
                            "more likely (`favourite`). "
                            "mu = projected mean; model_p = raw model P(over); book_p = "

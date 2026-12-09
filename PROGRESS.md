@@ -5,11 +5,11 @@ Rules: current state only. Replace stale lines. Max 60 lines. Details go in `doc
 Portfolio project: NBA stats + betting analysis + RAG (embeddings, vector DB, rerank, retrieval evals) + statistical projections. Free or very cheap. Analysis only, places no bets.
 
 ## Now
-Remote: github.com/FilipCichosz/nba-betting-rag (private, main). Phases 1-5 pushed. Phase 6 done, NOT committed (commit only when user says).
+Remote: github.com/FilipCichosz/nba-betting-rag (private, main). Phases 1-6 pushed. Phase 7 done, NOT committed (commit only when user says).
 Phase 5: 156 labelled Qs (eval/questions.jsonl), test nDCG@10: hybrid 0.29 -> +recency(2d)+entities 0.95 (default); reranker adds nothing once recency is on. See docs/retrieval.md. Slate: `model.slate` = today's ESPN props + projections + calibrated P + EV + injury headlines -> data/slates/. 12-02: 954 props, 0 at EV>=3% (closing-line weights small, as holdout said).
 Open issue: Postgres data sits in Docker's disk on C: (docker_data.vhdx, 9.4 GB; C: ~5 GB free). Fix = Docker Desktop > Settings > Resources > Advanced > disk image location -> F: (user's call). pip cache on C: 1.4 GB (from 12-01).
-Phase 6: `agent/` (llm.py Gemini REST + fallback/cooldown, tools.py games|slate|player|team|news, agent.py loop), `api.py` FastAPI, `ui/app.py` Streamlit, `scripts/app.ps1`. Free tier: flash often 503 -> flash-lite answers (~25-40 s/question).
-NEXT phase 7: CI (GitHub Actions, non-db tests), README polish, demo. Ideas: faithfulness eval of answers vs tool outputs; log slate picks to track CLV; free-form historical eval Qs.
+Phase 6: `agent/` (llm.py Gemini REST + fallback/cooldown, tools.py games|slate|player|team|news, agent.py loop), `api.py` FastAPI, `ui/app.py` Streamlit, `scripts/app.ps1`. Free tier: flash often 503 -> flash-lite answers (~25-40 s/question). Phase 7: .github/workflows/ci.yml (ruff + 53 non-db tests; verified from a clean clone), README rewrite (mermaid diagram, results, screenshots docs/img/*.jpg), slate falls back to saved/archived CSV, failed ESPN refreshes cached 10 min.
+NEXT (ideas): faithfulness eval of answers vs tool outputs; log slate picks to track CLV; free-form historical eval Qs; check first CI run after push.
 Holdout already scored (and rescored after a bug fix): do not tune on 2025-26+ any more.
 
 ## Decisions
@@ -39,7 +39,7 @@ Holdout already scored (and rescored after a bug fix): do not tune on 2025-26+ a
 - [x] 4 RAG corpus, chunking, embeddings, BM25 + dense hybrid
 - [x] 5 retrieval evals + recency/entities/rerank ablations + daily slate (faithfulness -> phase 6)
 - [x] 6 LLM tool-use layer + API + UI (corpus rebuild now incremental: 10 min -> 30 s)
-- [ ] 7 CI, README, demo
+- [x] 7 CI, README, demo (screenshots)
 ## Endpoints
 - News archive: now.core.api.espn.com/v1/sports/news?sport=basketball&dates=YYYYMMDD&limit=50&offset=N, keep leagueId 46. Previews always before tip. Injury notes: current snapshot only
 - ESPN odds: `sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{id}/competitions/{id}/odds`; props via `propBets.$ref` (paginated)

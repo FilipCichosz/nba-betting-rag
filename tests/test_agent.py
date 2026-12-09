@@ -73,3 +73,30 @@ def test_tools_never_see_past_as_of():
         assert "error" in T.slate(ctx, "2025-01-15")  # no live lines for the past
         assert T.find_player(ctx, "steph curry")[1] == "Stephen Curry"
         assert T.find_team(ctx, "Sixers") == T.find_team(ctx, "PHI")
+
+
+def test_slate_uses_saved_lines_and_remembers_failed_refreshes(tmp_path, monkeypatch):
+    import pandas as pd
+
+    from nbarag.agent import tools as T
+    from nbarag.model import slate as sl
+
+    row = {"name": "A", "team": "NYK", "market": "pts", "line": 20.5, "pick": "over", "ev": 0.01,
+           "cal_p": 0.52, "book_p": 0.5, "model_p": 0.6, "mu": 22.0, "minutes": 33.0,
+           "over_price": 1.9, "under_price": 1.95, "player_id": 1,
+           "fetched_at": "2020-01-01T00:00:00Z"}
+    monkeypatch.setattr(sl, "path_for", lambda day: tmp_path / f"{day}.csv")
+    pd.DataFrame([row]).to_csv(tmp_path / "2020-01-01.csv", index=False)
+    calls = []
+
+    def fail(conn, day):
+        calls.append(day)
+        raise sl.SlateError("no lines yet")
+
+    monkeypatch.setattr(sl, "build", fail)
+    old = T.slate(T.Context(None), "2020-01-01")
+    assert old["note"].startswith("archived") and old["props"][0]["favourite"] == "over"
+    assert calls == []  # past slates are never re-fetched
+    for _ in range(2):
+        assert T.slate(T.Context(None), "2999-01-01") == {"error": "no lines yet"}
+    assert calls == ["2999-01-01"]  # the failure is remembered

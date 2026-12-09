@@ -99,6 +99,8 @@ with slate_tab:
                     min_edge=min_edge / 100)
         if s:
             df = pct(pd.DataFrame(s["props"]), ["model_p", "book_p", "cal_p", "ev"])
+            if s.get("note"):
+                st.info(s["note"])
             st.caption(f"Lines fetched {s['lines_fetched_utc']} UTC · {len(df)} props. "
                        + s["how_to_read"] + " Percent columns are in %.")
             st.dataframe(df, use_container_width=True, hide_index=True, height=600)
